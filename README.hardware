@@ -23,7 +23,7 @@ This BSP supports the following boards:
 =================
 
   - 2024/12 (LINUXPG-2455): Wind River Linux 10.24 RCPL4, Standard and Preempt-rt support based on
-			    TI SDK ti-processor-sdk-linux-edgeai-am62axx-evm-10_00_00_08
+			    TI SDK AM62A 10.00.00.08 for the v6.6 kernel
 
 3. BSP Features
 ===============
