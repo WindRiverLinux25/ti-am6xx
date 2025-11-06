@@ -29,7 +29,7 @@ is done automatically when using the Wind River configure wrapper.
 
 License
 -------
-Copyright (C) 2024 Wind River Systems, Inc.
+Copyright (C) 2025 Wind River Systems, Inc.
 
 Source code included in the tree for individual recipes is under the LICENSE
 stated in the associated recipe (.bb file) unless otherwise stated.
@@ -363,7 +363,7 @@ _EOF
 	1. Enable IMX219 camera, please refer to "6.9 Camera".
 	2. Run python based image classification demo:
 	   $ cd /opt/edgeai-gst-apps
-	   $ sed -i '43s/lib/lib64/' init_script.sh
+	   $ sed -i 's|/lib/python3\.12|/lib64/python3.13|g' init_script.sh
 	   $ ./init_script.sh
 	   $ ./apps_python/app_edgeai.py configs/image_classification.yaml
 
@@ -456,6 +456,7 @@ plget -i eth0 -m pkt-gen -p 1 -t ptpl2 -n 128 -a 1c:63:49:17:24:ae -l 1500
 
 ifconfig eth0 down
 ethtool -L eth0  tx 8
+ethtool --set-priv-flags eth0 p0-rx-ptype-rrobin off
 ifconfig eth0 up
 ifconfig eth0 192.168.1.1
 
@@ -525,6 +526,12 @@ sleep 2
 iperf3 -c 192.168.100.30 -u -b200M -l1472 -u -t30 -i30 -p5002&
 iperf3 -c 192.168.100.30 -u -b50M -l1472 -u -t30 -i30 -p5003&
 
+6.12 Watchdog
+------------
+
+Usage and verification:
+
+        # echo 1 > /dev/watchdog
 
 7. Secure Boot
 ==============

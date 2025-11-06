@@ -68,12 +68,12 @@ the corresponding h/w features exist.
 	+ IPC: Communication between A53 and C75, R5F cores
 	+ Thermal: Thermal Management Unit (TMU)
 	+ RTC: Texas Instruments's RTC
+	+ Watchdog: K3 RTI Watchdog
 
 3.2 Unsupported Features
 ------------------------
 
 The following features are not supported and not validated:
-	x Watchdog: K3 RTI Watchdog
 	x M.2 Key E interface: support for both Wi-Fi and Bluetooth modules
 
 4. BSP Notes
@@ -91,4 +91,4 @@ in a different environment it may possibly have some issues.
 	Processor:		AM62AX SR1.0 HS-FS
 	Board:		        Texas Instruments AM62A7 SK
 	BootLoader:		U-Boot
-	BootLoader Version:	U-Boot 2024.04-ti-g7986fd679935 (Aug 08 2024 - 17:51:24 +0000)
+	BootLoader Version:	U-Boot 2025.01-g1d6ba4a32cdd (May 29 2025 - 19:36:32 +0000)
