@@ -5,7 +5,7 @@
 KERNEL_DEVICETREE_PREFIX = "ti/k3-am62a7 ti/k3-am62x-sk ti/k3-fpdlink"
 
 # Select expected version for u-boot-tools package
-PREFERRED_VERSION_u-boot-tools-native ?= "2024.01"
+PREFERRED_VERSION_u-boot-tools-native ?= "2025.01"
 
 # Enable support for fitImage
 KERNEL_IMAGETYPES = "Image fitImage"

@@ -10,6 +10,8 @@ the secure bootloader will be deployed in boot device and run on TI-AM62Ax
 HS-SE(High Security-Security Enforced) device. In addition, remove the symlink
 file for TI-AM62Ax HS-FS(High Security-Field Securable) device.
 
+Upstream-Status: Inappropriate [wrlinux specific]
+
 Signed-off-by: Meng Li <Meng.Li@windriver.com>
 ---
  arch/arm/dts/k3-am62a-sk-binman.dtsi | 2 +-
