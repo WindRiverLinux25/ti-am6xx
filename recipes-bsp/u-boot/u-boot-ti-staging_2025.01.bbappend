@@ -6,4 +6,5 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 SYSFW_SUFFIX:ti-am62ax-k3r5 = "${@bb.utils.contains("MACHINE_FEATURES", "secure-boot", "hs", "hs-fs", d)}"
 SRC_URI:append:ti-am62ax-k3r5 = " \
     file://0001-arm-dts-k3-binman-create-a-symlink-file-pointing-to-.patch \
+    file://reduce-spl-size.cfg \
 "
