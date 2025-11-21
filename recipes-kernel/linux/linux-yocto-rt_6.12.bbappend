@@ -1,4 +1,4 @@
-require ${@bb.utils.contains('MACHINE', 'ti-am62', 'linux-yocto-ti-am62.inc', '', d)}
+require ${@bb.utils.contains('MACHINE', 'ti-am62ax', 'linux-yocto-ti-am6xx.inc', '', d)}
 
-KBRANCH:ti-am62 = "v6.12/standard/preempt-rt/ti-soc"
+KBRANCH:ti-am6xx = "v6.12/standard/preempt-rt/ti-soc"
 

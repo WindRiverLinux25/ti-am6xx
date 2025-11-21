@@ -1,1 +1,1 @@
-COMPATIBLE_MACHINE:ti-am62 = "ti-am62"
+COMPATIBLE_MACHINE:ti-am6xx = "ti-am6xx"

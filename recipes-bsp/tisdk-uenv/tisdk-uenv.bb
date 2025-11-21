@@ -31,4 +31,4 @@ do_deploy() {
 addtask deploy before do_build after do_unpack
 
 COMPATIBLE_MACHINE = "^$"
-COMPATIBLE_MACHINE:ti-am62 = "ti-am62"
+COMPATIBLE_MACHINE:ti-am6xx = "ti-am6xx"

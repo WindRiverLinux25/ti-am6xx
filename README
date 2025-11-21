@@ -21,10 +21,15 @@ Contact <support@windriver.com> or your support representative for more
 information on submitting changes.
 
 
-Building the ti-am62 layer
---------------------------
+Building the ti-am6xx layer
+---------------------------
 This layer and wr-kernel layer should be added to bblayers.conf. This
 is done automatically when using the Wind River configure wrapper.
+
+Note:
+To build wrlinux for TI AM62A7 EVM  board, use:
+
+	--machines ti-am62ax
 
 
 License
@@ -237,7 +242,7 @@ Host mode is OK as-is, the following example for device mode:
 6.5.1 Usage and verification
 ----------------------------
 
-root@ti-am62:~# rpmsg_char_simple -r0 -n5
+root@ti-am62ax:~# rpmsg_char_simple -r0 -n5
 Created endpt device rpmsg-char-0-428, fd = 4 port = 1026
 Exchanging 5 messages with rpmsg device ti.ipc4.ping-pong on rproc id 0 ...
 
@@ -277,7 +282,7 @@ integrate the gstreamer related packages:
      $ cat << _EOF >> conf/local.conf
 CUSTOMER_RECIPES:openembedded-layer += 'faad2'
 LICENSE_FLAGS_ACCEPTED += "commercial"
-IMAGE_INSTALL:append:ti-am62 = ' gstreamer1.0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav'
+IMAGE_INSTALL:append:ti-am6xx = ' gstreamer1.0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav'
 _EOF
 
   3) bitbake wrlinux-image-xxx
@@ -350,10 +355,10 @@ CUSTOMER_RECIPES:openembedded-layer += 'glm'
 CUSTOMER_RECIPES:meta-edgeai += 'ti-vision-apps ti-tidl edgeai-apps-utils edgeai-tiovx-kernels edgeai-tiovx-modules ti-edgeai-firmware edgeai-tiovx-apps'
 CUSTOMER_RECIPES:meta-edgeai += 'edgeai-gst-apps edgeai-dl-inferer ti-tidl-osrt edgeai-gst-plugins tisdk-edgeai-image edgeai-tidl-models edgeai-test-data ti-gpio-cpp'
 CUSTOMER_RECIPES:meta-ti-bsp += 'devil kms++'
-IMAGE_INSTALL:append:ti-am62 = ' ti-vision-apps-dev ti-tidl-dev edgeai-tiovx-kernels-dev edgeai-tiovx-modules-dev edgeai-tiovx-kernels-source edgeai-tiovx-modules-source edgeai-apps-utils-source ti-edgeai-firmware'
-IMAGE_INSTALL:append:ti-am62 = ' ti-tidl-osrt-dev ti-tidl-osrt-staticdev edgeai-gst-plugins-dev edgeai-dl-inferer-staticdev edgeai-gst-apps-source edgeai-gst-plugins-source edgeai-dl-inferer-source edgeai-tidl-models edgeai-test-data ti-gpio-cpp-source'
-IMAGE_INSTALL:append:ti-am62 = ' devil kms++ python3-pygobject'
-IMAGE_INSTALL:remove:ti-am62 = ' ti-dm-fw'
+IMAGE_INSTALL:append:ti-am6xx = ' ti-vision-apps-dev ti-tidl-dev edgeai-tiovx-kernels-dev edgeai-tiovx-modules-dev edgeai-tiovx-kernels-source edgeai-tiovx-modules-source edgeai-apps-utils-source ti-edgeai-firmware'
+IMAGE_INSTALL:append:ti-am6xx = ' ti-tidl-osrt-dev ti-tidl-osrt-staticdev edgeai-gst-plugins-dev edgeai-dl-inferer-staticdev edgeai-gst-apps-source edgeai-gst-plugins-source edgeai-dl-inferer-source edgeai-tidl-models edgeai-test-data ti-gpio-cpp-source'
+IMAGE_INSTALL:append:ti-am6xx = ' devil kms++ python3-pygobject'
+IMAGE_INSTALL:remove:ti-am6xx = ' ti-dm-fw'
 _EOF
 
 	4. bitbake wrlinux-image-std-sato
@@ -542,7 +547,7 @@ protect boot code and data by cryptographic keys during boot up stage.
 7.1 Build BSP Project With Secure Boot Feature
 ----------------------------------------------
 
-The ti-am62 BSP supports for building secure bootloader image and signed kernel image by adding a below template
+The ti-am6xx BSP supports for building secure bootloader image and signed kernel image by adding a below template
 parameter into setup command line.
 	--templates feature/secure-boot
 

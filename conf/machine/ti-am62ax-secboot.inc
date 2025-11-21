@@ -1,5 +1,5 @@
 #@TYPE: Machine inc.
-#@NAME: ti-am62-extra
+#@NAME: ti-am62ax-extra
 
 # All the device trees for am62ax platform
 KERNEL_DEVICETREE_PREFIX = "ti/k3-am62a7 ti/k3-am62x-sk ti/k3-fpdlink"

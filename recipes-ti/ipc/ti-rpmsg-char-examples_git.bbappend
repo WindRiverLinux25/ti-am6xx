@@ -1,2 +1,2 @@
-COMPATIBLE_HOST:ti-am62 = "${HOST_SYS}"
-COMPATIBLE_MACHINE:ti-am62 = "ti-am62"
+COMPATIBLE_HOST:ti-am6xx = "${HOST_SYS}"
+COMPATIBLE_MACHINE:ti-am6xx = "ti-am6xx"
