@@ -121,7 +121,7 @@ settings.  Since these macros exist as env variables themselves, they
 may or may not be present depending on who installed and configured
 u-boot for the board.
 
-The console device for the board is ttyLF0 at 115200 baud. For the DTB
+The console device for the board is ttyS2 at 115200 baud. For the DTB
 address, 0x88000000 was used with success by Wind River. The load address
 must be high enough to not interfere with kernel decompression. A value
 of 0x82000000 was used with success for all kernels tested by Wind River.
@@ -372,8 +372,12 @@ _EOF
 	   $ ./init_script.sh
 	   $ ./apps_python/app_edgeai.py configs/image_classification.yaml
 
-Note: more testing demos, you can refer to the guide document "Edge AI user guide"
-in the TI web site.
+Note:
+Since our WRLinux integrates python3.13 by default, TI SDK provides python3.12
+based image classification runtime modules and libraries for edgeAI demo testing.
+Running edgeAI demo will emit some errors due to the python version mismatch,
+This is as a known issue and will be fixed till TI provides the python3.13 based
+runtime modules and libraries.
 
 6.11 TSN
 --------
@@ -390,7 +394,7 @@ To get more details about TSN feature, please refer to instructions mentioned in
 The following will provide a simple test demo for each TSN feature. Their test environment is
 to directly connect two AM62AX SK EVM boards through eth0 port, one as the master and the other as the slave.
 
-Note: the below 'eth0' should be replaed with your own Ethernet port name.
+Note: the below 'eth0' should be replaced with your own Ethernet port name.
 
 6.11.1 PTP
 ----------
