@@ -1,0 +1,78 @@
+From 592cc7c6b0710067fea7ce29d056029ec6fc6412 Mon Sep 17 00:00:00 2001
+From: Xulin Sun <xulin.sun@windriver.com>
+Date: Tue, 25 Nov 2025 11:08:00 +0800
+Subject: [PATCH] arm: dts: k3-am62a7-sk: disable Schmitt trigger for MMC pins
+
+Commit c199d231a14 ("TI: dts: arm64: ti: sync dtbs from ti-linux-6.12.y")
+enabled Schmitt trigger (ST_ENABLE) for all PIN_INPUT configurations by
+changing the PIN_INPUT macro from (INPUT_EN | PULL_DISABLE) to
+(INPUT_EN | ST_ENABLE | PULL_DISABLE).
+
+While Schmitt trigger improves noise immunity, it introduces signal delay
+due to hysteresis. This delay affects timing-sensitive MMC operations,
+particularly during secure boot.
+
+In secure boot mode, the A53 SPL must verify signatures of u-boot.img
+before loading it from the FAT partition. This cryptographic verification
+adds CPU and memory overhead. When combined with the additional I/O delay
+from Schmitt trigger on MMC pins, the total latency exceeds the MMC
+timeout threshold, causing "Error reading cluster" failures when accessing
+the FAT filesystem.
+
+Normal boot works fine because it has sufficient timing margin - without
+signature verification overhead, the Schmitt trigger delay alone stays
+within acceptable limits.
+
+Use PIN_INPUT_NOST (no Schmitt trigger) for MMC CMD, CLK, CLKLB, and DAT
+pins to restore proper timing margins for secure boot operations.
+
+Upstream-Status: Pending
+
+Signed-off-by: Xulin Sun <xulin.sun@windriver.com>
+---
+ dts/upstream/src/arm64/ti/k3-am62a7-sk.dts | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/dts/upstream/src/arm64/ti/k3-am62a7-sk.dts b/dts/upstream/src/arm64/ti/k3-am62a7-sk.dts
+index 57b317f9..9dd0e3a5 100644
+--- a/dts/upstream/src/arm64/ti/k3-am62a7-sk.dts
++++ b/dts/upstream/src/arm64/ti/k3-am62a7-sk.dts
+@@ -357,10 +357,10 @@
+ 
+ 	main_mmc0_pins_default: main-mmc0-default-pins {
+ 		pinctrl-single,pins = <
+-			AM62AX_IOPAD(0x220, PIN_INPUT, 0) /* (Y3) MMC0_CMD */
+-			AM62AX_IOPAD(0x218, PIN_INPUT, 0) /* (AB1) MMC0_CLKLB */
+-			AM62AX_IOPAD(0x21c, PIN_INPUT, 0) /* (AB1) MMC0_CLK */
+-			AM62AX_IOPAD(0x214, PIN_INPUT, 0) /* (AA2) MMC0_DAT0 */
++			AM62AX_IOPAD(0x220, PIN_INPUT_NOST, 0) /* (Y3) MMC0_CMD */
++			AM62AX_IOPAD(0x218, PIN_INPUT_NOST, 0) /* (AB1) MMC0_CLKLB */
++			AM62AX_IOPAD(0x21c, PIN_INPUT_NOST, 0) /* (AB1) MMC0_CLK */
++			AM62AX_IOPAD(0x214, PIN_INPUT_NOST, 0) /* (AA2) MMC0_DAT0 */
+ 			AM62AX_IOPAD(0x210, PIN_INPUT_PULLUP, 0) /* (AA1) MMC0_DAT1 */
+ 			AM62AX_IOPAD(0x20c, PIN_INPUT_PULLUP, 0) /* (AA3) MMC0_DAT2 */
+ 			AM62AX_IOPAD(0x208, PIN_INPUT_PULLUP, 0) /* (Y4) MMC0_DAT3 */
+@@ -374,13 +374,13 @@
+ 
+ 	main_mmc1_pins_default: main-mmc1-default-pins {
+ 		pinctrl-single,pins = <
+-			AM62AX_IOPAD(0x23c, PIN_INPUT, 0) /* (A21) MMC1_CMD */
+-			AM62AX_IOPAD(0x234, PIN_INPUT, 0) /* (B22) MMC1_CLK */
+-			AM62AX_IOPAD(0x230, PIN_INPUT, 0) /* (A22) MMC1_DAT0 */
+-			AM62AX_IOPAD(0x22c, PIN_INPUT, 0) /* (B21) MMC1_DAT1 */
+-			AM62AX_IOPAD(0x228, PIN_INPUT, 0) /* (C21) MMC1_DAT2 */
+-			AM62AX_IOPAD(0x224, PIN_INPUT, 0) /* (D22) MMC1_DAT3 */
+-			AM62AX_IOPAD(0x240, PIN_INPUT, 0) /* (D17) MMC1_SDCD */
++			AM62AX_IOPAD(0x23c, PIN_INPUT_NOST, 0) /* (A21) MMC1_CMD */
++			AM62AX_IOPAD(0x234, PIN_INPUT_NOST, 0) /* (B22) MMC1_CLK */
++			AM62AX_IOPAD(0x230, PIN_INPUT_NOST, 0) /* (A22) MMC1_DAT0 */
++			AM62AX_IOPAD(0x22c, PIN_INPUT_NOST, 0) /* (B21) MMC1_DAT1 */
++			AM62AX_IOPAD(0x228, PIN_INPUT_NOST, 0) /* (C21) MMC1_DAT2 */
++			AM62AX_IOPAD(0x224, PIN_INPUT_NOST, 0) /* (D22) MMC1_DAT3 */
++			AM62AX_IOPAD(0x240, PIN_INPUT_NOST, 0) /* (D17) MMC1_SDCD */
+ 		>;
+ 		bootph-all;
+ 	};
+-- 
+2.49.1
+
