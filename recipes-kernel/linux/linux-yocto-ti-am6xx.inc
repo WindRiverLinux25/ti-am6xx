@@ -4,7 +4,6 @@
 
 COMPATIBLE_MACHINE = "ti-am6xx"
 TARGET_SUPPORTED_KTYPES = "standard preempt-rt"
-KMACHINE= "ti-am62"
 
 KERNEL_DTC_FLAGS:append = " -@"
 
