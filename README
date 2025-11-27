@@ -200,14 +200,6 @@ release note "Processor SDK Linux for AM62A" from the TI web.
 
         # aplay -Dplughw:0,0 <path to wav file>
 
-6.2 PM suspend
---------------
-
-6.2.1 Usage and verification
-----------------------------
-
-        # rtcwake -s 10 -m mem -d rtc0
-
 6.3 PM cpufreq
 --------------
 

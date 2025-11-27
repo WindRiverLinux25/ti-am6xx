@@ -57,7 +57,6 @@ the corresponding h/w features exist.
 	+ Camera: 22 Pin Camera flex connector
 
   o Power Mgmt
-	+ Suspend to RAM
 	+ CPU Idle
 	+ CPU Freq
 
@@ -75,6 +74,7 @@ the corresponding h/w features exist.
 
 The following features are not supported and not validated:
 	x M.2 Key E interface: support for both Wi-Fi and Bluetooth modules
+	x Power Mgmt: Suspend to RAM
 
 4. BSP Notes
 ============
