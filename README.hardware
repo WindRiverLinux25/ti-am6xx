@@ -22,8 +22,8 @@ This BSP supports the following boards:
 2. Change History
 =================
 
-  - 2024/12 (LINUXPG-2455): Wind River Linux 10.24 RCPL4, Standard and Preempt-rt support based on
-			    TI SDK AM62A 10.00.00.08 for the v6.6 kernel
+  - 2025/12 (LINUXPG-2815): Wind River Linux 10.25 RCPL4, Standard and Preempt-rt support based on
+			    TI SDK AM62A 11.01.07.05 for the v6.12 kernel
 
 3. BSP Features
 ===============
@@ -91,4 +91,4 @@ in a different environment it may possibly have some issues.
 	Processor:		AM62AX SR1.0 HS-FS
 	Board:		        Texas Instruments AM62A7 SK
 	BootLoader:		U-Boot
-	BootLoader Version:	U-Boot 2025.01-g1d6ba4a32cdd (May 29 2025 - 19:36:32 +0000)
+	BootLoader Version:	U-Boot 2025.01-ga44465cad8a3 (Nov 14 2025 - 10:48:56 +0000)
